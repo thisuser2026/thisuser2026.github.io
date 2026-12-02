@@ -20,44 +20,6 @@ const PROJECTS = {
 		downloads: []
 	},
 
-	dylan2: {
-		title: "Dylan V2",
-		date: "October 2022",
-
-		images: {
-			base: "assets/media/renders/characters/dylan2/dylan2",
-			total: 6
-		},
-
-		description: `
-			For the second semester's major project, I focused on improving my skills in character modelling. I brought front and side reference images of Dylan into Blender, then sculpted out a sphere to match his head and shoulders.
-			<br><br>
-			You can see the improvement in the facial features, with noticeably more detail in the eyes and nose. I still had trouble getting the lips looking right though. I learnt that textures can be deceiving, and that I had to reduce the contrast of the eyes considerably in Photoshop to get a satisfying result.
-			<br><br>
-			I experimented with XGen plugged into a PxrMarschnerHair shader to create the hair, and Maya's nHair system for the physics.
-			<br><br>
-		`,
-
-		downloads: []
-	},
-
-	dylan1: {
-		title: "Dylan V1",
-		date: "June 2022",
-
-		images: {
-			base: "assets/media/renders/characters/dylan1/dylan1",
-			total: 4
-		},
-
-		description: `
-			This was an attempt at recreating a classmate in 3D, which featured in the Mount Victoria render. I used photogrammetry of his head to create a base mesh, which was then covered in clean geometry.
-			<br><br>
-		`,
-
-		downloads: []
-	},
-
 	cyberthug: {
 		title: "Cyberthug",
 		date: "January 2022",
@@ -332,27 +294,6 @@ const PROJECTS = {
 		downloads: []
 	},
 
-	sole: {
-		title: "My Name is Sole Letafu",
-		date: "April 2022",
-
-		images: {
-			base: "assets/media/animations/sole/sole",
-			total: 3
-		},
-
-		description: `
-			While learning photogrammetry, I took several photos of Dylan but didn't tell him what I planned to do with them.
-			<br><br>
-			I brought the images into RealityCapture, then unwrapped the texture and applied it to the Dylan V1 model. After some basic facial rigging involving blendshapes, I synced this animation to a voice clip and showed the result to the class.
-			<br><br>
-			The resemblance was incredible, but I don't think this model was blushing enough.
-			<br><br>
-		`,
-
-		downloads: []
-	},
-
 	party: {
 		title: "The Party Room",
 		date: "December 2017",
@@ -456,7 +397,7 @@ const PROJECTS = {
 
 		images: {
 			base: "assets/media/software/game/game",
-			total: 8
+			total: 7
 		},
 
 		description: `
@@ -468,13 +409,7 @@ const PROJECTS = {
 			<br><br>
 		`,
 
-		downloads: [
-			{
-				icon: "windows",
-				text: "Download for Windows",
-				href: "files/majorprojects-windows.zip"
-			}
-		]
+		downloads: []
 	},
 
 	petscop: {

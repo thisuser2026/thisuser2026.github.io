@@ -1,165 +1,124 @@
 @charset "UTF-8";
 
-/* ---------- Light theme overrides ---------- */
+/* Article pages. The header image fades into the page and the title sits over its lower edge. */
 
-* {
-	color: #404040;
+.article-wrap { position: relative; display: block; }
+
+.article-wrap .banner {
+	height: clamp(12rem, 28vw, 18rem);
+	opacity: 0.8;
 }
 
-body {
-	background-color: #e0e6ee;
+.article-body-wrap {
+	position: relative;
+	margin-top: -5rem;
 }
 
-::selection {
-    background: #3161a630;
-}
-
-.banner-gradient {
-	background: linear-gradient(to bottom, #e0e6ee60, #e0e6eeff);
-}
-
-/* ------------------------------ */
-
-.container {
-	width: calc(100% - 32px);
-	max-width: 700px;
-}
+.article-wrap .section-top { padding-top: 0; }
 
 .article-backButton {
 	display: inline-flex;
-	padding: 7px 14px;
-	border-radius: 6px;
-	margin-bottom: 2.5rem;
-	user-select: none;
-	transition: background-color 0.05s ease-out;
+	align-items: center;
+	gap: 10px;
+	margin-bottom: 2rem;
+	padding: 6px 14px 6px 12px;
+	border-radius: 999px;
+	background: rgba(14, 17, 20, 0.7);
+	-webkit-backdrop-filter: blur(6px);
+	backdrop-filter: blur(6px);
+	font-size: 0.9rem;
+	font-weight: 600;
+	transition: background-color 0.1s ease-out;
 }
 
-.article-backButton > img {
-	width: 14px;
+.article-backButton:hover { background: rgba(14, 17, 20, 0.95); }
+.article-backButton > img { width: 14px; filter: invert(); }
+.article-backButton > span { color: inherit; line-height: 1.4; }
+
+.article-title {
+	font-family: var(--font-display);
+	font-weight: 800;
+	font-size: clamp(2rem, 5vw, 3rem);
+	line-height: 1.08;
+	letter-spacing: -0.03em;
 }
 
-.article-backButton > span {
-	font-size: 15px;
-	margin: auto;
-	margin-left: 10px;
+.article-date {
+	margin: 0.5rem 0 1rem;
+	color: var(--muted);
 }
 
 .article-download {
 	display: inline-flex;
-	user-select: none;
+	align-items: center;
+	gap: 8px;
+	font-weight: 600;
+	color: var(--accent);
 }
 
-.article-download > img {
-	height: 20px;
-}
-
-.article-download > span {
-	margin: auto;
-	margin-left: 6px;
-	line-height: 20px;
-}
-
-.article-download:hover > span {
-	text-decoration: underline;
-}
-
-.article-title {
-    font-family: "Canva", sans-serif;
-	font-size: 28px;
-	font-weight: 700;
-}
-
-.article-date {
-    font-family: "Canva", sans-serif;
-	font-size: 20px;
-	opacity: 70%;
-	margin-bottom: 1rem;
-}
+.article-download > img { height: 20px; }
+.article-download:hover > span { text-decoration: underline; }
+.article-download > span { color: inherit; }
 
 .article-divider {
 	width: 100%;
 	height: 1px;
-	margin-top: 2rem;
-	margin-bottom: 2.5rem;
+	margin: 2rem 0 2.5rem;
+	background: var(--line);
 }
 
-.article-section {
-	margin-bottom: 5rem;
-}
+.article-section { margin-bottom: 4rem; }
 
 .article-header {
-    font-family: "Canva", sans-serif;
-	font-size: 24px;
+	margin-bottom: 0.5rem;
+	font-family: var(--font-display);
 	font-weight: 700;
-	margin-bottom: 4px;
+	font-size: 1.6rem;
+	line-height: 1.2;
+	letter-spacing: -0.02em;
 }
 
 .article-body {
-    font-family: "Canva", sans-serif;
-	font-size: 18px;
+	font-size: 1.0625rem;
+	line-height: 1.8;
+	color: var(--text-2);
 }
-
-/* .article-image {
-	width: 100%;
-	margin-top: 1rem;
-}
-
-.article-caption {
-	font-family: "Canva", sans-serif;
-	font-size: 14px;
-	margin-bottom: 8px;
-	line-height: 1.5;
-	opacity: 75%;
-} */
-
-.article-end {
-	width: 7px;
-	height: 7px;
-	margin: auto;
-}
-
-
-
-
-
 
 .article-quote {
-	margin-top: 2rem;
-	margin-bottom: 4rem;
-	background-color: #d3d7e4;
-	padding: 1.5rem;
-	border-radius: 12px;
+	margin: 2rem 0 3rem;
+	padding: 1.25rem 1.5rem;
+	border-left: 3px solid var(--accent);
+	border-radius: 0 var(--radius) var(--radius) 0;
+	background: var(--surface);
 }
 
 .article-quote > p {
-	opacity: 75%;
-	font-size: 1.5rem;
+	font-size: 1.3rem;
 	font-style: italic;
+	color: var(--text);
 }
 
-.article-quote > a {
-	color: #0060ff;
-}
+.article-quote > a { color: var(--accent); }
 
 .article-image {
-	display: flex;
-	flex-direction: column;
-	background-color: #f3f4fa;
-	border-radius: 12px;
-	padding: 8px;
-	margin-bottom: 2rem;
-}
-
-.article-image > img {
-	border-radius: 6px;
+	display: block;
 	width: 100%;
+	margin-top: 1.5rem;
+	border-radius: var(--radius);
+	background: var(--surface);
 }
 
-.article-image > span {
-	margin-top: 6px;
-	padding: 4px;
-	font-family: "Canva", sans-serif;
-	font-size: 14px;
+.article-caption {
+	margin: 0.5rem 0 1.75rem;
+	font-size: 0.875rem;
 	line-height: 1.5;
-	opacity: 75%;
+	color: var(--muted);
+}
+
+.article-end {
+	width: 8px;
+	height: 8px;
+	margin: auto;
+	border-radius: 50%;
+	background: var(--line);
 }

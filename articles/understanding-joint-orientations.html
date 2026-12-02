@@ -5,82 +5,86 @@
         <meta charset="utf-8">
         <meta name="viewport" content="width=device-width, initial-scale=1">
 		<meta name="description" content="Portfolio website for a user">
+		<link rel="preconnect" href="https://fonts.googleapis.com">
+		<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+		<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&display=swap">
+		<meta name="theme-color" content="#14181d">
 		<link rel="stylesheet" href="../styles/main.css">
 		<link rel="stylesheet" href="../styles/navbar.css">
 		<link rel="stylesheet" href="../styles/modal.css">
 		<link rel="stylesheet" href="../styles/color.css">
 		<link rel="stylesheet" href="../styles/article.css">
-		<link rel="icon" type="image/x-icon" href="assets/favicon.png">
+		<link rel="icon" type="image/x-icon" href="../assets/favicon.png">
     </head>
     <body>
 
 		<div style="display: none;">
-			<img src="assets/icons/article-back.svg"/>
-			<img src="assets/icons/maya-blue.svg"/>
+			<img src="../assets/icons/article-back.svg" alt=""/>
+			<img src="../assets/icons/maya-blue.svg" alt=""/>
 		</div>
 
 		<nav class="navbar">
-			<img class="logo" src="../assets/icons/thisuser.svg"/>
+			<img class="logo" src="../assets/icons/thisuser.svg" alt="thisuser2000"/>
 			<a class="navbar-page" href="../renders.html">
-				<img src="../assets/icons/renders.svg"/>
+				<img src="../assets/icons/renders.svg" alt=""/>
 				<span>Renders</span>
 			</a>
 			<a class="navbar-page" href="../animations.html">
-				<img src="../assets/icons/animations.svg"/>
+				<img src="../assets/icons/animations.svg" alt=""/>
 				<span>Animations</span>
 			</a>
 			<a class="navbar-page" href="../software.html">
-				<img src="../assets/icons/software.svg"/>
+				<img src="../assets/icons/software.svg" alt=""/>
 				<span>Software</span>
 			</a>
 			<a class="navbar-page" href="../writing.html">
-				<img src="../assets/icons/writing.svg"/>
+				<img src="../assets/icons/writing.svg" alt=""/>
 				<span>Writing</span>
 			</a>
-			<div id="menuButton" onclick="toggleMenu()">
-				<img src="../assets/icons/menu.svg"/>
-			</div>
+			<button id="menuButton" type="button" onclick="toggleMenu()" aria-label="Menu" aria-expanded="false" aria-controls="menu">
+				<img src="../assets/icons/menu.svg" alt=""/>
+			</button>
 			<div class="navbar-divider"></div>
         </nav>
 
 		<div id="menu">
 			<a class="menu-page" href="../renders.html">
-				<img src="../assets/icons/renders.svg"/>
+				<img src="../assets/icons/renders.svg" alt=""/>
 				<span>Renders</span>
 			</a>
 			<div class="menu-divider"></div>
 			<a class="menu-page" href="../animations.html">
-				<img src="../assets/icons/animations.svg"/>
+				<img src="../assets/icons/animations.svg" alt=""/>
 				<span>Animations</span>
 			</a>
 			<div class="menu-divider"></div>
 			<a class="menu-page" href="../software.html">
-				<img src="../assets/icons/software.svg"/>
+				<img src="../assets/icons/software.svg" alt=""/>
 				<span>Software</span>
 			</a>
 			<div class="menu-divider"></div>
 			<a class="menu-page" href="../writing.html">
-				<img src="../assets/icons/writing.svg"/>
+				<img src="../assets/icons/writing.svg" alt=""/>
 				<span>Writing</span>
 			</a>
 		</div>
 
 		<div id="content" onclick="hideMenu()">
 
-			<div style="display: flex; flex-direction: column; align-items: center; position: relative;">
+			<div class="article-wrap">
 
 				<div class="banner" style="background-image: url('../assets/media/writing/joint/001.png'); opacity: 70%;">
 		            <div class="banner-gradient">
 		            </div>
 		        </div>
 
-				<div style="position: absolute;">
+				<div class="article-body-wrap">
 
 					<section class="section-top section-bottom">
 						<div class="container" style="max-width: 700px;">
 							<a href="../writing.html">
 								<div class="article-backButton">
-									<img src="../assets/icons/article-back.svg"/>
+									<img src="../assets/icons/article-back.svg" alt=""/>
 									<span>Back</span>
 								</div>
 							</a>

@@ -1,226 +1,246 @@
 @charset "UTF-8";
 
-:root {
-	--modal-cubic: cubic-bezier(0.000, 0.000, 0.000, 1.00);
-}
+/* The .modal element is the dimmed overlay. Bootstrap's JS toggles display and .show. */
 
-.modal.show > .modal-dialog {
-	opacity: 1;
-	transform: scale(1);
-	transition-timing-function: var(--modal-cubic);
-}
-
-.modal.show > #content {
-	user-select: none;
+.modal {
+	position: fixed;
+	inset: 0;
+	z-index: 1000;
+	display: none;
+	overflow-y: auto;
+	overscroll-behavior: contain;
+	background: var(--scrim);
+	-webkit-backdrop-filter: blur(6px);
+	backdrop-filter: blur(6px);
+	outline: 0;
+	transition: opacity 0.2s ease-out;
 }
 
 .modal-backdrop {
 	position: fixed;
-	top: 0;
-	left: 0;
+	inset: 0;
 	z-index: 900;
-	width: 100vw;
-	height: 100vh;
 }
 
-.fade {
-
-}
-
-.fade:not(.show) {
-	opacity: 0;
-}
-
-.modal {
-	overflow-x: scroll;
-	transition: opacity 0.23s var(--modal-cubic);
-	position: fixed;
-	top: 0;
-	left: 0;
-	z-index: 1000;
-	display: none;
-	transition-timing-function: var(--modal-cubic);
-	width: 100%;
-	height: 100%;
-	outline-style: none;
-	border-style: none;
-	overflow-y: auto;
-}
+.fade:not(.show) { opacity: 0; }
 
 .modal-dialog {
-	opacity: 0;
-	position: relative;
 	display: flex;
 	align-items: center;
-	padding: 10px;
-	transform: scale(0.93);
-	transition: all 0.23s, margin 0s, width 0s, height 0s, padding 0s;
-	transition-timing-function: var(--modal-cubic);
-	width: 1300px;
-	margin-top: calc(50vh - 360px);
-	margin-left: calc(50vw - 650px);
+	width: min(1240px, 100%);
+	min-height: 100%;
+	margin: 0 auto;
+	padding: clamp(12px, 3vw, 32px);
+	pointer-events: none;   /* so clicks beside the card reach .modal and close it */
+	opacity: 0;
+	transform: translateY(14px) scale(0.985);
+	transition: opacity 0.22s ease-out, transform 0.22s ease-out;
 }
 
-.modal-dialog.cl {
-	width: 700px;
-	margin-top: calc(50vh - 370px);
-	margin-left: calc(50vw - 350px);
+.modal.show > .modal-dialog {
+	opacity: 1;
+	transform: none;
 }
 
+/* Two columns: media on the left, title / date / notes on the right. */
 .modal-content {
-	display: flex;
-	min-width: 400px;
+	position: relative;
+	pointer-events: auto;
+	display: grid;
+	grid-template-columns: minmax(0, 1.7fr) minmax(300px, 1fr);
+	grid-template-rows: auto auto 1fr;
 	width: 100%;
-	border-radius: 0.65rem;
-	padding-top: 1px;
+	min-width: 0;
+	overflow: hidden;
+	border: 1px solid var(--line);
+	border-radius: 16px;
+	background: var(--surface);
+	box-shadow: 0 30px 80px rgba(0, 0, 0, 0.6);
 }
 
-.modal-container {
-	flex-direction: row;
-	width: 100%;
-	display: flex;
-}
+/* Lets the title, date and slideshow take part in the grid above. */
+.modal-section1 { display: contents; }
 
-.modal-section1 {
-	width: 900px;
-	padding: 1rem;
-	border-radius: 0.75rem 0 0 0.75rem;
-	display: flex;
-	flex-direction: column;
-}
-
-.modal-section2 {
-	width: 400px;
-	padding: 1rem;
-	padding-right: 0.5rem;
-	border-radius: 0 0.75rem 0.75rem 0;
-	display: flex;
-	flex-direction: column;
-}
-
-.modal-section3 {
-	width: 100%;
-	padding: 0rem;
-	display: flex;
-	flex-direction: column;
+.modal-section1 .slideshow {
+	grid-column: 1;
+	grid-row: 1 / span 3;
 }
 
 .modal h1 {
-	font-family: "Open Sans Bold";
-	font-size: 28px;
+	grid-column: 2;
+	grid-row: 1;
+	padding: 1.75rem 4.5rem 0 1.75rem;
+	font-family: var(--font-display);
+	font-weight: 800;
+	font-size: clamp(1.6rem, 2.6vw, 2.15rem);
+	line-height: 1.1;
+	letter-spacing: -0.025em;
 }
 
 .modal h2 {
-	font-size: 15px;
-    font-family: "Open Sans Semibold";
-	opacity: 65%;
+	grid-column: 2;
+	grid-row: 2;
+	padding: 0.35rem 1.75rem 0;
+	font-size: 0.95rem;
+	font-weight: 600;
+	color: var(--muted);
 }
 
+.modal h2.is-wip { color: var(--accent); }
+
+.modal-section2 {
+	grid-column: 2;
+	grid-row: 3;
+	display: flex;
+	flex-direction: column;
+	min-height: 0;
+	padding: 1.1rem 1.75rem 1.75rem;
+}
+
+/* The label is redundant next to the text; keep it for screen readers only. */
 .modal h3 {
-	font-size: 16px;
-	font-family: "Open Sans Bold";
-	opacity: 55%;
+	position: absolute;
+	width: 1px;
+	height: 1px;
+	overflow: hidden;
+	clip: rect(0 0 0 0);
+	white-space: nowrap;
 }
 
 .modal-description {
-	padding-right: 0.5rem;
-	overflow-y: auto;
-	margin-top: 0.25rem;
-	height: 634px;
+	font-size: 0.97rem;
+	line-height: 1.7;
+	color: var(--text-2);
 }
 
 .modal-button {
-	height: 54px;
+	display: flex;
+	align-items: center;
 	gap: 12px;
-	font-size: 16px;
-	border-radius: 0.5rem;
-	margin-top: 0.5rem;
-	margin-bottom: 2px;
-	padding: 13px 16px 13px 16px;
-    display: flex;
-	cursor: pointer;
-    user-select: none;
-	transition: background-color 0.05s ease-out;
+	margin-top: 0.6rem;
+	padding: 0.75rem 1rem;
+	border: 1px solid var(--line);
+	border-radius: 10px;
+	background: var(--surface-2);
+	font-weight: 600;
+	transition: border-color 0.1s ease-out, background-color 0.1s ease-out;
+}
+
+.modal-button:hover {
+	border-color: var(--accent);
+	background: #2c3540;
 }
 
 .modal-button img {
-	width: 28px;
+	width: 24px;
+	height: 24px;
 	filter: invert();
 }
 
-.modal-button p {
-	margin: auto;
-	margin-left: 2px;
-    font-family: "Open Sans Semibold";
+.modal-button p { color: inherit; }
+
+.modal-close {
+	position: absolute;
+	top: 14px;
+	right: 14px;
+	z-index: 5;
+	display: grid;
+	place-items: center;
+	width: 40px;
+	height: 40px;
+	border-radius: 50%;
+	background: rgba(14, 17, 20, 0.72);
+	-webkit-backdrop-filter: blur(6px);
+	backdrop-filter: blur(6px);
+	transition: background-color 0.1s ease-out;
 }
 
+.modal-close:hover { background: rgba(14, 17, 20, 0.95); }
+.modal-close svg { width: 18px; height: 18px; }
+
+/* ---------- Slideshow ---------- */
+
 .slideshow {
-	display: flex;
 	position: relative;
-	margin-top: 1.25rem;
-	margin-bottom: 4px;
-	min-height: 200px;
+	display: flex;
+	align-items: center;
+	background: #0b0d0f;
 	user-select: none;
 }
 
 .slideshow-feature {
-	user-select: none;
+	display: block;
 	width: 100%;
-	aspect-ratio: 3/2;
-	height: auto;
+	aspect-ratio: 3 / 2;
+	object-fit: contain;
 }
 
 .slideshow-overlay {
 	position: absolute;
-	display: grid;
-	width: 100%;
-	height: 100%;
-	grid-template-columns: 1fr 1fr;
-	column-gap: 15%;
-}
-
-.slideshow-overlay img {
-	width: 2rem;
-	margin: auto;
-}
-
-.slideshow-left {
+	inset: 0;
 	display: flex;
-	cursor: pointer;
-	visibility: hidden;
-	z-index: 10;
-	height: 100%;
+	justify-content: space-between;
+	pointer-events: none;
 }
 
-.slideshow-left img {
-	margin-left: 1rem;
-}
-
+.slideshow-left,
 .slideshow-right {
 	display: flex;
+	align-items: center;
+	width: 22%;
+	visibility: hidden;   /* modal.js reveals these when there is more than one image */
 	cursor: pointer;
-	visibility: hidden;
-	z-index: 10;
-	height: 100%;
+	pointer-events: auto;
+	opacity: 0.75;
+	transition: opacity 0.1s ease-out;
 }
 
-.slideshow-right img {
-	margin-right: 1rem;
+.slideshow-left { padding-left: 0.9rem; background: linear-gradient(to right, rgba(0, 0, 0, 0.35), transparent); }
+.slideshow-right { padding-right: 0.9rem; justify-content: flex-end; background: linear-gradient(to left, rgba(0, 0, 0, 0.35), transparent); }
+.slideshow-left:hover, .slideshow-right:hover { opacity: 1; }
+
+.slideshow-overlay img {
+	width: 36px;
+	height: 36px;
+	filter: invert() drop-shadow(0 1px 3px rgba(0, 0, 0, 0.8));
 }
 
 .slideshow-counter {
-	user-select: none;
-	display: flex;
 	position: absolute;
-	top: auto;
-	bottom: 0;
-	left: auto;
-	right: 0;
-	width: 4rem;
-	height: 1.5rem;
+	right: 12px;
+	bottom: 12px;
+	padding: 0 12px;
+	border-radius: 999px;
+	background: rgba(14, 17, 20, 0.75);
+	pointer-events: none;
 }
 
 .slideshow-ID {
-	font-family: "Open Sans Semibold";
-	margin: auto;
+	font-size: 0.8rem;
+	font-weight: 600;
+	font-variant-numeric: tabular-nums;
+	line-height: 1.9;
+}
+
+/* ---------- Narrow screens: stack everything ---------- */
+
+@media (max-width: 899px) {
+	.modal-content {
+		grid-template-columns: minmax(0, 1fr);
+		grid-template-rows: none;
+	}
+
+	.modal-section1 .slideshow,
+	.modal h1,
+	.modal h2,
+	.modal-section2 { grid-column: 1; grid-row: auto; }
+
+	.slideshow { order: 0; }
+	.modal h1 { order: 1; padding: 1.25rem 4rem 0 1.25rem; }
+	.modal h2 { order: 2; padding: 0.3rem 1.25rem 0; }
+	.modal-section2 { order: 3; padding: 1rem 1.25rem 1.5rem; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.modal, .modal-dialog { transition: none; }
 }

@@ -3,22 +3,24 @@ history.scrollRestoration = 'auto';
 var menuButton = document.getElementById("menuButton");
 var menu = document.getElementById("menu");
 var menuOpen = 0;
-var desktopWidth = window.matchMedia("(min-width: 762px)")
+var desktopWidth = window.matchMedia("(min-width: 762px)");
 
-const widthOutput = document.querySelector("#width");
 window.onresize = reportWindowSize;
 
 function showMenu() {
-	menuButton.style.opacity = "100%";
-	menu.style.height = "267px";
-	menu.style.boxShadow = "0rem 0.1rem 0.67rem #000000a0";
+	menuButton.style.opacity = "1";
+	menu.style.height = menu.scrollHeight + "px";
+	menu.style.borderBottomColor = "var(--line)";
+	menuButton.setAttribute("aria-expanded", "true");
 	menuOpen = 1;
 }
 
 function hideMenu() {
+	if (!menuOpen) return;
 	menuButton.style.opacity = null;
 	menu.style.height = null;
-	menu.style.boxShadow = null;
+	menu.style.borderBottomColor = null;
+	menuButton.setAttribute("aria-expanded", "false");
 	menuOpen = 0;
 }
 
@@ -35,3 +37,7 @@ function reportWindowSize() {
 		hideMenu();
 	}
 }
+
+document.addEventListener("keydown", event => {
+	if (event.key === "Escape") hideMenu();
+});

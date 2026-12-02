@@ -5,10 +5,6 @@
         <meta charset="utf-8">
         <meta name="viewport" content="width=device-width, initial-scale=1">
 		<meta name="description" content="Portfolio website for a user">
-		<link rel="preconnect" href="https://fonts.googleapis.com">
-		<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-		<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&display=swap">
-		<meta name="theme-color" content="#14181d">
 		<link rel="stylesheet" href="styles/main.css">
 		<link rel="stylesheet" href="styles/navbar.css">
 		<link rel="stylesheet" href="styles/modal.css">
@@ -23,47 +19,47 @@
 		</div>
 
 		<nav class="navbar">
-			<img class="logo" src="assets/icons/thisuser.svg" alt="thisuser2000"/>
-			<a aria-current="page" class="navbar-pageCurrent" href="renders.html">
-				<img src="assets/icons/renders.svg" alt=""/>
+			<img class="logo" src="assets/icons/thisuser.svg"/>
+			<a class="navbar-pageCurrent" href="renders.html">
+				<img src="assets/icons/renders.svg"/>
 				<span>Renders</span>
 			</a>
 			<a class="navbar-page" href="animations.html">
-				<img src="assets/icons/animations.svg" alt=""/>
+				<img src="assets/icons/animations.svg"/>
 				<span>Animations</span>
 			</a>
 			<a class="navbar-page" href="software.html">
-				<img src="assets/icons/software.svg" alt=""/>
+				<img src="assets/icons/software.svg"/>
 				<span>Software</span>
 			</a>
 			<a class="navbar-page" href="writing.html">
-				<img src="assets/icons/writing.svg" alt=""/>
+				<img src="assets/icons/writing.svg"/>
 				<span>Writing</span>
 			</a>
-			<button id="menuButton" type="button" onclick="toggleMenu()" aria-label="Menu" aria-expanded="false" aria-controls="menu">
-				<img src="assets/icons/menu.svg" alt=""/>
-			</button>
+			<div id="menuButton" onclick="toggleMenu()">
+				<img src="assets/icons/menu.svg"/>
+			</div>
 			<div class="navbar-divider"></div>
         </nav>
 
 		<div id="menu">
-			<a aria-current="page" class="menu-pageCurrent" href="renders.html">
-				<img src="assets/icons/renders.svg" alt=""/>
+			<a class="menu-pageCurrent" href="renders.html">
+				<img src="assets/icons/renders.svg"/>
 				<span>Renders</span>
 			</a>
 			<div class="menu-divider"></div>
 			<a class="menu-page" href="animations.html">
-				<img src="assets/icons/animations.svg" alt=""/>
+				<img src="assets/icons/animations.svg"/>
 				<span>Animations</span>
 			</a>
 			<div class="menu-divider"></div>
 			<a class="menu-page" href="software.html">
-				<img src="assets/icons/software.svg" alt=""/>
+				<img src="assets/icons/software.svg"/>
 				<span>Software</span>
 			</a>
 			<div class="menu-divider"></div>
 			<a class="menu-page" href="writing.html">
-				<img src="assets/icons/writing.svg" alt=""/>
+				<img src="assets/icons/writing.svg"/>
 				<span>Writing</span>
 			</a>
 		</div>
@@ -72,9 +68,9 @@
 
 			<div class="banner" style="background-image: url('assets/media/banner.webp');">
 	            <div class="banner-gradient">
-					<div class="banner-inner">
-						<h1 class="banner-title">Renders</h1>
-						<p class="banner-subtitle">Select a piece to see more images and notes</p>
+					<div style="margin: auto;">
+						<p class="banner-title">Renders</p>
+						<p class="banner-subtitle">Tap on a card to learn more</p>
 					</div>
 	            </div>
 	        </div>
@@ -83,9 +79,9 @@
 			<!-- Environments -->
 			<section class="section-top">
 	            <div class="container">
-	                <h2 class="section-title">Environments</h2>
+	                <p class="section-title">Environments</p>
 					<div class="divider"></div>
-					<div class="grid grid-feature">
+					<div class="grid">
 
 						<div class="card"
 							data-project="panera"
@@ -191,7 +187,7 @@
 			<!-- Characters -->
 			<section>
 	            <div class="container">
-	                <h2 class="section-title">Characters</h2>
+	                <p class="section-title">Characters</p>
 					<div class="divider"></div>
 					<div class="grid">
 
@@ -227,7 +223,7 @@
 			<!-- Props -->
 			<section class="section-bottom">
 	            <div class="container">
-	                <h2 class="section-title">Props</h2>
+	                <p class="section-title">Props</p>
 					<div class="divider"></div>
 					<div class="grid">
 
@@ -289,13 +285,9 @@
 
 		</div>
 
-		<div class="modal fade" id="art-modal" tabindex="-1" aria-labelledby="modal-title">
+		<div class="modal fade" id="art-modal" tabindex="-1">
 			<div class="modal-dialog standard-dialog">
 				<div class="modal-content">
-				<button class="modal-close" type="button" data-bs-dismiss="modal" aria-label="Close">
-					<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
-				</button>
-
 					<div class="modal-section1">
 						<h1 id="modal-title"></h1>
 						<h2 id="modal-date"></h2>
@@ -330,7 +322,6 @@
 		<script src="scripts/navbar.js"></script>
 		<script src="scripts/modal.js"></script>
 		<script src="scripts/project-data.js"></script>
-		<script src="scripts/cards.js"></script>
 
     </body>
 </html>

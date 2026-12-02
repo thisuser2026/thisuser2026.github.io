@@ -1,160 +1,162 @@
 @charset "UTF-8";
 
 .navbar {
-	position: fixed;
-	inset: 0 0 auto 0;
-	z-index: 100;
 	display: flex;
-	align-items: center;
-	gap: 4px;
-	height: var(--nav-h);
-	padding: 0 var(--gutter);
-	padding-top: env(safe-area-inset-top, 0px);
-	background: var(--nav-bg);
-	-webkit-backdrop-filter: saturate(1.4) blur(14px);
-	backdrop-filter: saturate(1.4) blur(14px);
-	border-bottom: 1px solid var(--line);
+	width: 100%;
+	height: 80px;
+	z-index: 100;
+	position: fixed;
 	user-select: none;
 }
 
-.navbar-divider { display: none; }
-
 .logo {
-	height: 36px;
-	width: auto;
-	margin-right: auto;
+	width: 69px;
+	height: 48px;
+	margin: auto;
+	margin-left: 16px;
+	margin-right: 16px;
+	user-select: none;
 }
 
 .navbar-page,
 .navbar-pageCurrent {
-	position: relative;
 	display: flex;
-	align-items: center;
-	gap: 10px;
-	height: 40px;
-	padding: 0 14px;
-	border-radius: 999px;
-	color: var(--muted);
-	transition: color 0.1s ease-out, background-color 0.1s ease-out;
+	width: auto;
+	height: 56px;
+	margin-top: 12px;
+	margin-bottom: 12px;
+	padding: 15px;
+	padding-right: 18px;
+	padding-left: 18px;
+	border-radius: 0.5rem;
+	opacity: 45%;
+	transition: opacity 0.05s ease-out, background-color 0.05s ease-out;
+}
+
+.navbar-pageCurrent {
+	pointer-events: none;
+    opacity: 100%;
+}
+
+.navbar-page:hover {
+	opacity: 100%;
 }
 
 .navbar-page > img,
 .navbar-pageCurrent > img {
-	width: 20px;
-	height: 20px;
+	width: 26px;
+	height: 26px;
 	filter: invert();
-	opacity: 0.6;
 }
 
 .navbar-page > span,
 .navbar-pageCurrent > span {
-	font-weight: 600;
-	font-size: 0.95rem;
-	line-height: 1;
-	color: inherit;
-}
-
-.navbar-page:hover {
-	color: var(--text);
-	background: rgba(255, 255, 255, 0.07);
-}
-
-.navbar-page:hover > img { opacity: 1; }
-
-.navbar-pageCurrent {
-	color: var(--text);
-	pointer-events: none;
-}
-
-.navbar-pageCurrent > img { opacity: 1; }
-
-/* The amber bar sits on the nav's bottom edge under the current page. */
-.navbar-pageCurrent::after {
-	content: "";
-	position: absolute;
-	left: 14px;
-	right: 14px;
-	bottom: calc((var(--nav-h) - 40px) / -2 - 1px);
-	height: 2px;
-	border-radius: 2px;
-	background: var(--accent);
+	font-family: "Open Sans Semibold";
+	line-height: 26px;
+	margin-left: 13px;
+	opacity: 100%;
+	user-select: none;
 }
 
 #menuButton {
+	opacity: 60%;
 	display: none;
-	align-items: center;
-	justify-content: center;
-	width: 44px;
-	height: 44px;
-	margin-right: -8px;
-	border-radius: 10px;
-	opacity: 0.7;
-	transition: opacity 0.1s ease-out;
+	width: 50px;
+	height: 50px;
+	margin: auto;
+	margin-right: 12px;
+	cursor: pointer;
+	user-select: none;
+	transition: opacity 0.05s ease-out;
 }
 
-#menuButton:hover { opacity: 1; }
+#menuButton:hover {
+	opacity: 100%;
+}
 
 #menuButton > img {
-	width: 28px;
+	margin: auto;
+	user-select: none;
+	width: 32px;
 }
 
-/* ---------- Mobile menu ---------- */
+.navbar-divider {
+	position: fixed;
+	top: 80px;
+	width: 100%;
+	height: 1px;
+}
+
+
+
+
+
+
+
+
 
 #menu {
+	width: 100%;
+	height: 0px;
+	top: 80px;
+	z-index: 50;
 	position: fixed;
-	top: var(--nav-h);
-	left: 0;
-	right: 0;
-	z-index: 90;
-	height: 0;
 	overflow: hidden;
-	background: #14181d;
-	border-bottom: 1px solid transparent;
 	user-select: none;
-	transition: height 0.2s cubic-bezier(.2, .8, .3, 1);
+	transition: height 0.18s cubic-bezier(.17,.12,.37,.97);
 }
 
 .menu-page,
 .menu-pageCurrent {
 	display: flex;
-	align-items: center;
-	gap: 14px;
-	height: 56px;
-	padding: 0 var(--gutter);
-	color: var(--muted);
+	padding: 18px;
+	height: 66px;
+	opacity: 40%;
+	transition: opacity 0.05s ease-out, background-color 0.05s ease-out;
 }
 
-.menu-page:hover { color: var(--text); background: rgba(255, 255, 255, 0.05); }
-
 .menu-pageCurrent {
-	color: var(--text);
 	pointer-events: none;
-	box-shadow: inset 3px 0 0 var(--accent);
+    opacity: 100%;
+}
+
+.menu-page:hover {
+	opacity: 100%;
 }
 
 .menu-page > img,
 .menu-pageCurrent > img {
-	width: 24px;
-	height: 24px;
+	width: 30px;
+	height: 30px;
 	filter: invert();
-	opacity: 0.7;
 }
 
 .menu-page > span,
 .menu-pageCurrent > span {
-	font-weight: 600;
-	color: inherit;
+	font-family: "Open Sans Semibold";
+	line-height: 30px;
+	margin-left: 14px;
+	opacity: 100%;
+	user-select: none;
 }
 
 .menu-divider {
+	width: auto;
 	height: 1px;
-	margin: 0 var(--gutter);
-	background: var(--line);
+	margin-left: 10px;
+	margin-right: 10px;
 }
+
+
+/* ---------- Mobile view ---------- */
 
 @media (max-width: 762px) {
 	.navbar-page,
-	.navbar-pageCurrent { display: none; }
+	.navbar-pageCurrent {
+		display: none;
+	}
 
-	#menuButton { display: flex; }
+	#menuButton {
+		display: flex;
+	}
 }
